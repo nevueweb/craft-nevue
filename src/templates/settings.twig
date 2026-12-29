@@ -1,0 +1,104 @@
+{% import '_includes/forms.twig' as forms %}
+
+{% set inFile = 'This is set in `config/nevue.php`.' %}
+{% macro note(kind, text) %}
+    <p class="{{ kind }} has-icon"><span class="icon" aria-hidden="true"></span><span>{{ text|md(inlineOnly=true)|raw }}</span></p>
+{% endmacro %}
+
+{% if not settings.currentSiteId() %}
+    {{ _self.note('warning', settings.siteId
+        ? 'Nothing is counted here yet: `' ~ settings.siteId ~ '` has no value in this environment.'
+        : 'Nothing is counted yet. Add your site at [nevue.io](https://nevue.io) and write its ID here.') }}
+{% elseif not settings.countsInEnvironment(env) %}
+    {{ _self.note('warning', 'Nothing is counted here: this environment is `' ~ env ~ '`, not `production`.') }}
+{% else %}
+    {{ _self.note('notice', 'Visits are counted in this environment (`' ~ env ~ '`).') }}
+{% endif %}
+
+<hr>
+
+{{ forms.autosuggestField({
+    label: 'Site ID',
+    instructions: 'It starts with `nv_` and stands in the line you get in Nevue. You can paste the whole line. It is not a secret.',
+    id: 'site-id',
+    name: 'siteId',
+    value: settings.siteId,
+    placeholder: 'nv_…',
+    suggestEnvVars: true,
+    disabled: 'siteId' in overrides,
+    warning: 'siteId' in overrides ? inFile,
+    errors: settings.getErrors('siteId'),
+}) }}
+
+{% if craft.app.isMultiSite %}
+    {% for site in craft.app.sites.allSites %}
+        {{ forms.autosuggestField({
+            label: 'Site ID for “' ~ site.name|t('site') ~ '”',
+            instructions: 'Only if this site has a dashboard of its own in Nevue. Blank: the ID above.',
+            id: 'site-id-' ~ site.handle,
+            name: 'siteIds[' ~ site.handle ~ ']',
+            value: settings.siteIds[site.handle] ?? '',
+            suggestEnvVars: true,
+            tip: null,
+            disabled: 'siteIds' in overrides,
+            warning: 'siteIds' in overrides ? inFile,
+            errors: settings.getErrors('siteIds.' ~ site.handle),
+        }) }}
+    {% endfor %}
+{% endif %}
+
+{{ forms.lightswitchField({
+    label: 'Load the script on every page',
+    instructions: 'Off: write `{{ nevue() }}` in the head of the pages that count.',
+    name: 'autoload',
+    on: settings.autoload,
+    disabled: 'autoload' in overrides,
+    warning: 'autoload' in overrides ? inFile,
+}) }}
+
+{{ forms.lightswitchField({
+    label: 'Leave out people who can use the control panel',
+    instructions: 'Your own visits and those of your editors do not count while you are signed in. If a cache saves whole pages of your site, switch this off.',
+    name: 'skipEditors',
+    on: settings.skipEditors,
+    disabled: 'skipEditors' in overrides,
+    warning: 'skipEditors' in overrides ? inFile,
+}) }}
+
+{{ forms.booleanMenuField({
+    label: 'Count outside production too',
+    instructions: 'No: visits count only where `CRAFT_ENVIRONMENT` is `production`, `prod` or `live`.',
+    id: 'everywhere',
+    name: 'everywhere',
+    includeEnvVars: true,
+    value: settings.everywhere,
+    disabled: 'everywhere' in overrides,
+    warning: 'everywhere' in overrides ? inFile,
+}) }}
+
+<hr>
+
+{{ forms.autosuggestField({
+    label: 'API key',
+    instructions: 'Optional, for events from your server. Make one in Nevue under Account → API keys, with the permission “Send events from a server”. Save it in `.env` as `NEVUE_KEY` and write `$NEVUE_KEY` here.',
+    id: 'api-key',
+    name: 'apiKey',
+    value: settings.apiKey[0:1] == '$' ? settings.apiKey,
+    placeholder: '$NEVUE_KEY',
+    suggestEnvVars: true,
+    tip: null,
+    disabled: 'apiKey' in overrides,
+    warning: 'apiKey' in overrides ? inFile,
+    errors: settings.getErrors('apiKey'),
+}) }}
+
+{% if hasCommerce %}
+    {{ forms.lightswitchField({
+        label: 'Count completed orders of Craft Commerce',
+        instructions: 'Each order counts once, as a sale with the name “Purchase”. Needs the API key.',
+        name: 'commerce',
+        on: settings.commerce,
+        disabled: 'commerce' in overrides,
+        warning: 'commerce' in overrides ? inFile,
+    }) }}
+{% endif %}
