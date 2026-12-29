@@ -1,0 +1,3 @@
+{% extends '_layout' %}
+{% set title = 'Signup' %}
+{% do craft.app.plugins.getPlugin('nevue').track('Signup', { properties: { plan: 'Pro' } }) %}

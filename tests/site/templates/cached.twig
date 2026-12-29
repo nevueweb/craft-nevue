@@ -1,0 +1,5 @@
+{% cache globally using key 'page' %}
+{% embed '_layout' %}
+    {% set title = 'Saved ' ~ random(1000000000) %}
+{% endembed %}
+{% endcache %}

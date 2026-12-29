@@ -1,0 +1,10 @@
+{% extends '_layout' %}
+{% set title = 'Thank you' %}
+{% block content %}
+    {{ nevueEvent('Purchase', {
+        order: craft.app.request.getQueryParam('order', 'A-1001'),
+        revenue: 49.9,
+        currency: 'eur',
+        properties: { plan: 'Pro </script>' },
+    }) }}
+{% endblock %}

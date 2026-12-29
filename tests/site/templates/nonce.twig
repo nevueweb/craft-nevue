@@ -1,0 +1,4 @@
+{% extends '_layout' %}
+{% set title = 'Nonce' %}
+{% block head %}{{ nevue({ nonce: 'abc' }) }}{% endblock %}
+{% block content %}{{ nevueEvent('Signup', { nonce: 'abc' }) }}{% endblock %}
