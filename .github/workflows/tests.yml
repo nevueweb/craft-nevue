@@ -1,0 +1,34 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { php: "8.2", craft: "5.0.0" }
+          - { php: "8.4", craft: "^5.0" }
+          - { php: "8.5", craft: "^5.0", commerce: "^5.0" }
+    name: PHP ${{ matrix.php }}, Craft ${{ matrix.craft }}${{ matrix.commerce && ', Commerce' }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: sh tests/run.sh "${{ matrix.php }}" "${{ matrix.craft }}" "${{ matrix.commerce }}"
+
+  style:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: sh tests/run.sh 8.5 style
