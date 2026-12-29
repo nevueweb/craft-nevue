@@ -1,0 +1,17 @@
+<?php
+
+namespace craft\web {
+    class Application {}
+}
+
+namespace craft\console {
+    class Application {}
+}
+
+namespace yii {
+    class BaseYii
+    {
+        /** @var \craft\web\Application|\craft\console\Application */
+        public static $app;
+    }
+}
