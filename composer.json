@@ -1,0 +1,47 @@
+{
+    "name": "nevue/craft-nevue",
+    "description": "Nevue web analytics for Craft CMS. See which post, ad, search or AI assistant brings visitors, sign-ups and sales. No cookies.",
+    "type": "craft-plugin",
+    "license": "MIT",
+    "keywords": ["craft", "cms", "craftcms", "craft-plugin", "analytics", "web analytics", "privacy", "cookieless", "statistics"],
+    "homepage": "https://nevue.io",
+    "authors": [{ "name": "Nevue", "homepage": "https://nevue.io" }],
+    "support": {
+        "email": "support@nevue.io",
+        "docs": "https://github.com/nevueweb/craft-nevue/blob/main/README.md",
+        "issues": "https://github.com/nevueweb/craft-nevue/issues",
+        "source": "https://github.com/nevueweb/craft-nevue"
+    },
+    "require": {
+        "php": "^8.2",
+        "craftcms/cms": "^5.0.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": { "nevue\\craft\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "nevue\\craft\\tests\\": "tests/" }
+    },
+    "extra": {
+        "handle": "nevue",
+        "name": "Nevue",
+        "class": "nevue\\craft\\Plugin",
+        "developer": "Nevue",
+        "developerUrl": "https://nevue.io",
+        "developerEmail": "support@nevue.io",
+        "documentationUrl": "https://github.com/nevueweb/craft-nevue/blob/main/README.md"
+    },
+    "scripts": {
+        "style": "php-cs-fixer fix --dry-run --diff",
+        "analyse": "phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": { "craftcms/plugin-installer": true, "yiisoft/yii2-composer": true }
+    }
+}

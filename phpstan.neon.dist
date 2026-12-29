@@ -1,0 +1,12 @@
+parameters:
+    level: 8
+    paths:
+        - src
+    scanFiles:
+        - vendor/craftcms/cms/src/Craft.php
+        - vendor/yiisoft/yii2/Yii.php
+    stubFiles:
+        - tests/BaseYii.stub
+    ignoreErrors:
+        # Craft Commerce is optional. It is not installed for this check.
+        - '#craft\\commerce\\elements\\Order#'
